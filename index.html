@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizTandem | AI-assisted ad creatives for small businesses</title>
+<meta name="description" content="BizTandem makes scroll-stopping vertical ads, UGC-style videos, landing pages and simple automations for small businesses. Start with a $150 Meta ad creative pilot.">
+<meta property="og:title" content="BizTandem | Practical automation for small business">
+<meta property="og:description" content="Short-form ad creatives, UGC-style videos and simple automations. Start with a $150 Meta ad creative pilot.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root{
+    --royal:#174A9C; --sapphire:#2563EB; --cyan:#12BFC5; --soft:#F4F7FB; --slate:#4E6065;
+    --ink:#0F1E3A; --line:#DDE4EE; --white:#fff;
+    --radius:16px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--sapphire);text-decoration:none}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+  h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px}
+  h3{font-size:1.15rem;margin-bottom:6px}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sapphire);margin-bottom:10px}
+  .lead{font-size:1.15rem;color:var(--slate);max-width:620px}
+  .muted{color:var(--slate)}
+  section{padding:88px 0}
+  .alt{background:var(--soft)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .nav img{height:30px;width:auto}
+  .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav ul a{color:var(--ink);font-size:.95rem}
+  .nav ul a:hover{color:var(--sapphire)}
+  .btn{display:inline-block;background:var(--sapphire);color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;font-size:.98rem;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--royal);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--royal);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--sapphire);background:transparent}
+  .nav .btn{padding:10px 18px;font-size:.9rem}
+  @media(max-width:820px){.nav ul li:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 88px;background:linear-gradient(180deg,var(--soft),#fff)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero p.lead{margin:18px 0 28px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .note{margin-top:18px;font-size:.9rem;color:var(--slate)}
+  .phones{display:flex;gap:14px;justify-content:center}
+  .phone{width:31%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(15,30,58,.18);border:4px solid #0F1E3A}
+  .phone:nth-child(2){transform:translateY(-22px)}
+  .phone video{width:100%;height:100%;object-fit:cover}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr}.phones{margin-top:8px}}
+
+  /* cards */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+  @media(max-width:880px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sapphire),var(--cyan));color:#fff;font-weight:700;margin-bottom:16px}
+  .card p{color:var(--slate);font-size:.97rem}
+
+  /* pilot */
+  .pilot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:880px){.pilot{grid-template-columns:1fr}}
+  .price-card{background:var(--ink);color:#fff;border-radius:22px;padding:36px;position:relative;overflow:hidden}
+  .price-card:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(18,191,197,.45),transparent 70%)}
+  .price{font-size:3.2rem;font-weight:700;margin:6px 0}
+  .price small{font-size:1rem;font-weight:400;opacity:.75}
+  .price-card ul{list-style:none;margin:20px 0 26px}
+  .price-card li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+  .price-card li:before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:700}
+  .price-card .btn{background:var(--cyan);color:var(--ink)}
+  .price-card .btn:hover{background:#fff}
+  .fine{font-size:.85rem;opacity:.75}
+
+  /* work */
+  .work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  @media(max-width:880px){.work{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.work{grid-template-columns:1fr}}
+  .work figure{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .work video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .work figcaption{padding:16px 18px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--royal);background:#E6EEFB;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .disclaimer{margin-top:22px;font-size:.88rem;color:var(--slate)}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  @media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{padding:24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+  .step:before{counter-increment:s;content:"0" counter(s);font-weight:700;color:var(--cyan);font-size:1.4rem;display:block;margin-bottom:10px}
+  .step p{color:var(--slate);font-size:.95rem}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  @media(max-width:880px){.split{grid-template-columns:1fr}}
+  .split .card h3 span{color:var(--sapphire)}
+  .split ul{list-style:none;margin-top:10px}
+  .split li{padding:6px 0;color:var(--slate)}
+  .split li:before{content:"→ ";color:var(--cyan);font-weight:700}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";color:var(--sapphire);font-size:1.3rem;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{margin-top:10px;color:var(--slate);max-width:760px}
+  .faq{max-width:820px;margin-top:28px}
+
+  /* contact */
+  .contact{background:linear-gradient(135deg,var(--royal),var(--sapphire));color:#fff;border-radius:26px;padding:56px;text-align:center}
+  .contact p{opacity:.9;max-width:560px;margin:12px auto 26px}
+  .contact .btn{background:#fff;color:var(--royal)}
+  .contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  @media(max-width:560px){.contact{padding:36px 22px}}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);margin-top:88px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.9rem;color:var(--slate)}
+  .foot img{height:26px;width:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label="BizTandem home"><img src="assets/logo.png" alt="BizTandem"></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn" href="#pilot">Start the $150 pilot</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI-assisted creative studio</p>
+      <h1>Scroll-stopping ads for small businesses, without the agency price tag.</h1>
+      <p class="lead">BizTandem makes vertical video ads, UGC-style product videos and simple automations for small businesses. AI does the heavy lifting; a real person plans, reviews and delivers every piece.</p>
+      <div class="ctas">
+        <a class="btn" href="#pilot">Start with a $150 pilot</a>
+        <a class="btn ghost" href="#work">See sample work</a>
+      </div>
+      <p class="note">Practical automation for small business. Based in Central New Jersey, working with businesses anywhere.</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><video src="assets/video/02-Linefast-UGC-Demo.mp4" poster="assets/video/02-Linefast-UGC-Demo.jpg" autoplay muted loop playsinline></video></div>
+      <div class="phone"><video src="assets/video/01-Vesper-Cinematic-Product.mp4" poster="assets/video/01-Vesper-Cinematic-Product.jpg" autoplay muted loop playsinline></video></div>
+      <div class="phone"><video src="assets/video/03-Tallyline-Motion-Graphics.mp4" poster="assets/video/03-Tallyline-Motion-Graphics.jpg" autoplay muted loop playsinline></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2>Creative and tools that help you sell, not just look good.</h2>
+    <p class="lead">Start small with one ad. Add more when it's working.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">▶</div>
+        <h3>Meta ad creatives</h3>
+        <p>15–20 second vertical ads for Facebook and Instagram Reels, built around one clear hook, one offer and one call to action. Sound-off captions included.</p>
+      </div>
+      <div class="card">
+        <div class="icon">☺</div>
+        <h3>UGC-style videos</h3>
+        <p>Creator-style product demos and reviews that feel native to the feed. AI-generated presenters are clearly labeled, never passed off as real customers.</p>
+      </div>
+      <div class="card">
+        <div class="icon">◎</div>
+        <h3>Product &amp; listing videos</h3>
+        <p>Cinematic product spots, menu and food reels, and real estate listing walk-throughs made from your photos and details.</p>
+      </div>
+      <div class="card">
+        <div class="icon">▭</div>
+        <h3>Landing pages</h3>
+        <p>A simple, fast page your ads can point to, with one offer and one way to get in touch. Plus small WordPress and front-end fixes.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚙</div>
+        <h3>Simple automations</h3>
+        <p>Python, Excel and SQL scripts that clean up messy exports and build your weekly reports, so you stop doing it by hand.</p>
+      </div>
+      <div class="card">
+        <div class="icon">★</div>
+        <h3>Review &amp; profile upkeep</h3>
+        <p>Review-request messages for your real customers, thoughtful replies and Google Business Profile posts. We never write or buy fake reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILOT -->
+<section id="pilot" class="alt">
+  <div class="wrap pilot">
+    <div>
+      <p class="eyebrow">The easy way to start</p>
+      <h2>Try us with one ad before you commit to anything.</h2>
+      <p class="lead">No retainer, no long contract. You get a finished, ready-to-run Meta ad, and you decide if you want more.</p>
+      <p class="muted" style="margin-top:18px">You run the ad from your own Facebook or Instagram account and pay Meta for the placement directly. Ad spend isn't included in the pilot price.</p>
+    </div>
+    <div class="price-card">
+      <p class="eyebrow" style="color:var(--cyan)">Meta ad creative pilot</p>
+      <div class="price">$150 <small>one-time</small></div>
+      <ul>
+        <li>One 15–20 second vertical ad (9:16)</li>
+        <li>One alternate opening hook to test</li>
+        <li>One round of revisions</li>
+        <li>Captions for sound-off viewing</li>
+        <li>Made from your approved photos, video and offer</li>
+      </ul>
+      <a class="btn" href="mailto:biztandem.services@gmail.com?subject=%24150%20Meta%20ad%20pilot">Request the pilot</a>
+      <p class="fine" style="margin-top:14px">Automation work starts with a fixed-price $150 CSV cleanup and reporting script.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Sample work</p>
+    <h2>A few spec ads we made to show what's possible.</h2>
+    <p class="lead">Tap to play with sound.</p>
+    <div class="work">
+      <figure>
+        <video src="assets/video/01-Vesper-Cinematic-Product.mp4" poster="assets/video/01-Vesper-Cinematic-Product.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">Cinematic product spot</span><h3>Vesper No. 01</h3><p class="muted">Premium fragrance ad: macro textures, warm low-key lighting, editorial type and original sound design.</p></figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video/02-Linefast-UGC-Demo.mp4" poster="assets/video/02-Linefast-UGC-Demo.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">UGC-style demo</span><h3>Linefast</h3><p class="muted">Creator-style desk accessory demo: problem, quick physical demo, payoff and call to action.</p></figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video/03-Tallyline-Motion-Graphics.mp4" poster="assets/video/03-Tallyline-Motion-Graphics.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">SaaS motion graphics</span><h3>Tallyline</h3><p class="muted">Motion-graphics ad for a reporting app: one pain point, one clear workflow, one action.</p></figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video/04-MapleCourt-Listing-Reel.mp4" poster="assets/video/04-MapleCourt-Listing-Reel.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">Real estate listing reel</span><h3>Maple Court</h3><p class="muted">A 15-second walk-through built for Reels: curb appeal, light, kitchen, bedroom, backyard.</p></figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video/05-FreshCoat-UGC-Review.mp4" poster="assets/video/05-FreshCoat-UGC-Review.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">UGC-style review · home services</span><h3>FreshCoat Painting</h3><p class="muted">A homeowner-style reaction and reveal for a painting company. AI-generated presenter, not a real customer.</p></figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video/06-EmberRye-Pizzeria-Reel.mp4" poster="assets/video/06-EmberRye-Pizzeria-Reel.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="tag">Restaurant reel</span><h3>Ember &amp; Rye</h3><p class="muted">Fire, sauce, cheese pull, full tables: a brick-oven pizzeria reel that makes people hungry.</p></figcaption>
+      </figure>
+    </div>
+    <p class="disclaimer">These are self-initiated spec ads for fictional brands, made to demonstrate our process. They aren't client campaigns and don't come with performance data. AI-generated visuals are labeled as such.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From brief to ready-to-run ad in a few days.</h2>
+    <div class="steps">
+      <div class="step"><h3>Quick brief</h3><p>Tell us about your business, your offer and who you want to reach. Send any photos, video or logo you have.</p></div>
+      <div class="step"><h3>Concept &amp; hook</h3><p>We draft the script, storyboard and two opening hooks, and check them with you before anything is produced.</p></div>
+      <div class="step"><h3>Produce</h3><p>Our AI tools generate and edit the footage, voice and captions. A person reviews every frame for accuracy and brand fit.</p></div>
+      <div class="step"><h3>Deliver &amp; revise</h3><p>You get the final files sized for Reels, Stories and Feed, plus one round of changes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI + HUMAN -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Why BizTandem</p>
+    <h2>AI for speed. A person for judgment.</h2>
+    <p class="lead">"Tandem" is the whole idea: AI agents and a real person working together, so you get agency-quality creative at small-business prices.</p>
+    <div class="split">
+      <div class="card">
+        <h3><span>AI</span> handles</h3>
+        <ul>
+          <li>Research on your market and competitor ads</li>
+          <li>Script, hook and caption drafts</li>
+          <li>Video, image and voice generation</li>
+          <li>Resizing and variations for testing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span>A person</span> handles</h3>
+        <ul>
+          <li>Your brief, calls and approvals</li>
+          <li>Creative direction and final quality check</li>
+          <li>Accuracy: no invented claims, results or reviews</li>
+          <li>Anything that spends your money or goes public</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions we get asked.</h2>
+    <div class="faq">
+      <details><summary>Do you run the ads for me?</summary><p>The pilot is production only: we make the ad, and you run it from your own Meta account so you stay in control of your budget. If you'd like help setting up the campaign, ask us and we'll quote it separately.</p></details>
+      <details><summary>Are the people in your videos real?</summary><p>Some UGC-style videos use AI-generated presenters. We label them as AI-generated and never present them as real customers or testimonials. If you'd rather feature yourself, your team or real customers (with their permission), we can work from your footage instead.</p></details>
+      <details><summary>What do you need from me?</summary><p>Your offer, a few photos or clips of your product, space or service, your logo, and any must-say details. We'll ask follow-up questions in the brief.</p></details>
+      <details><summary>How long does it take?</summary><p>Most pilots are delivered within a few business days of an approved concept. We'll confirm a date before we start.</p></details>
+      <details><summary>Can you guarantee results?</summary><p>No one honestly can. We focus on clear hooks, clear offers and testing variations so you can see what works for your audience.</p></details>
+      <details><summary>What kinds of businesses do you work with?</summary><p>Small businesses with something to show: local services and trades, real estate, restaurants and cafés, product brands and software tools.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's make your first ad.</h2>
+      <p>Email us a line about your business and what you want to promote. We'll reply with a short brief and next steps.</p>
+      <div class="ctas">
+        <a class="btn" href="mailto:biztandem.services@gmail.com?subject=New%20project%20for%20BizTandem">biztandem.services@gmail.com</a>
+        <a class="btn ghost" href="https://www.instagram.com/biztandem.services/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn ghost" href="https://www.facebook.com/profile.php?id=61596991175719" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo.png" alt="BizTandem">
+    <span>Practical automation for small business. · Central New Jersey</span>
+    <span>© 2026 BizTandem</span>
+  </div>
+</footer>
+
+</body>
+</html>
