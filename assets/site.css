@@ -173,3 +173,5 @@ details p{color:var(--text-2);padding:0 0 20px;max-width:44rem}
 footer{padding:40px 0;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .foot img{height:24px;width:auto}
+
+.rows strong .soon{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:400;vertical-align:1px}
