@@ -117,7 +117,7 @@
         <li><svg class="ic"><use href="#i-check"/></svg><span>One round of revisions</span><span class="mono"></span></li>
         <li><svg class="ic"><use href="#i-check"/></svg><span>Made from your photos, clips and offer</span><span class="mono"></span></li>
       </ul>
-      <a class="btn" href="mailto:biztandem.services@gmail.com?subject=%24150%20ad%20pilot">Request the pilot<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="#start">Request the pilot<svg class="ic"><use href="#i-arrow"/></svg></a>
       <p class="fine">Delivered in about 5 days after you approve the idea</p>
     </div>
   </div>
@@ -204,17 +204,41 @@
   </div>
 </section>
 
-<section id="contact" class="tight">
+<section id="start" class="tight">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact lead-wrap">
       <div>
         <h2>Tell us what you want to promote</h2>
-        <p>Email a line about your business and what you want to get seen. We'll reply with a short brief and next steps.</p>
+        <p>Send a few details and, if you have them, a photo or clip. We reply within one business day with a short idea and next steps. No payment until you approve the idea.</p>
+        <p class="socials">Prefer to message? Find us on <a href="https://www.instagram.com/biztandem.services/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61596991175719" target="_blank" rel="noopener">Facebook</a>, or write to biztandem.services@gmail.com</p>
       </div>
-      <div class="side">
-        <a class="btn" href="mailto:biztandem.services@gmail.com?subject=New%20project%20for%20BizTandem">Email biztandem.services@gmail.com</a>
-        <p class="socials">Or message us on <a href="https://www.instagram.com/biztandem.services/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61596991175719" target="_blank" rel="noopener">Facebook</a></p>
-      </div>
+      <form id="lead-form" class="lead-form" novalidate data-endpoint="">
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Business<input name="business" autocomplete="organization" maxlength="120"></label>
+        </div>
+        <div class="row2">
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+        </div>
+        <label>What are you interested in?
+          <select name="interest">
+            <option value="Ad pilot ($150)">$150 ad pilot</option>
+            <option value="More ads">Ad + hooks or a 3-ad pack</option>
+            <option value="Website or app">Website or app</option>
+            <option value="AI phone receptionist">AI phone receptionist</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </label>
+        <label>What do you want to promote?<textarea name="message" rows="4" required maxlength="2000" placeholder="A new menu item, a listing, a before-and-after, an offer"></textarea></label>
+        <label>Photos or a short clip <span class="opt">optional, up to 3 files, 20 MB total</span>
+          <input name="files" type="file" multiple accept="image/*,video/*">
+        </label>
+        <label>Or a link to a reference video <span class="opt">optional</span><input name="link" type="url" inputmode="url" maxlength="500" placeholder="Instagram, TikTok, YouTube or Google Drive"></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">Send request<svg class="ic"><use href="#i-arrow"/></svg></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -228,5 +252,6 @@
     <span>© 2026 BizTandem</span>
   </div>
 </footer>
+<script src="assets/lead-form.js" defer></script>
 </body>
 </html>

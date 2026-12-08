@@ -175,3 +175,22 @@ footer{padding:40px 0;border-top:1px solid var(--line)}
 .foot img{height:24px;width:auto}
 
 .rows strong .soon{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:400;vertical-align:1px}
+
+/* lead form */
+.lead-wrap{align-items:start}
+.lead-form{display:grid;gap:16px;background:#fff;border:1px solid var(--line-2);border-radius:16px;padding:28px}
+.lead-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lead-form label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--text)}
+.lead-form .opt{font-weight:400;color:var(--muted)}
+.lead-form input,.lead-form select,.lead-form textarea{font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;width:100%}
+.lead-form textarea{resize:vertical;min-height:112px}
+.lead-form input[type=file]{padding:8px;background:var(--card)}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.lead-form [aria-invalid=true]{border-color:#b3261e}
+.lead-form .btn{justify-self:start;cursor:pointer}
+.lead-form .btn[disabled]{opacity:.6;cursor:wait}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{font-size:15px;color:var(--text-2);min-height:1.5em}
+.form-status.err{color:#b3261e}
+.form-status.ok{color:#1d6b3a}
+@media(max-width:560px){.lead-form{padding:20px}.lead-form .row2{grid-template-columns:1fr}}
