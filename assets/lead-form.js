@@ -47,7 +47,7 @@
     var total = files.reduce(function (a, f) { return a + f.size; }, 0);
     if (total > MAX_BYTES) { say('Those files are over 20 MB. Please attach smaller ones, or paste a Google Drive or Instagram link.', 'err'); return; }
     var endpoint = form.dataset.endpoint;
-    if (!endpoint) { say('The form is not connected yet. Please write to biztandem.services@gmail.com.', 'err'); return; }
+    if (!endpoint) { say('The form is not connected yet. Please write to tarun@biztandemstudio.com.', 'err'); return; }
 
     btn.disabled = true;
     say(files.length ? 'Uploading your files…' : 'Sending…');
@@ -71,7 +71,7 @@
       form.reset();
       say('Thanks, we got it. We’ll reply within one business day.', 'ok');
     }).catch(function () {
-      say('Something went wrong sending that. Please try again, or write to biztandem.services@gmail.com.', 'err');
+      say('Something went wrong sending that. Please try again, or write to tarun@biztandemstudio.com.', 'err');
     }).then(function () { btn.disabled = false; });
   });
 })();
