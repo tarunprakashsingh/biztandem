@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booking app demo · Marlow Hair Studio (fictional) · BizTandem</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6efe9;--card:#fffaf6;--ink:#2a1f1c;--ink2:#6b5751;--mute:#9a857d;--rose:#9d4a55;--rose-l:#f3dfe1;--line:rgba(42,31,28,.1)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;display:flex;justify-content:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.app{width:100%;max-width:430px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 8px}
+.top b{font:italic 400 24px/1 "Bodoni Moda",serif}
+.top button{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);visibility:hidden}
+.top button.on{visibility:visible}
+.steps{display:flex;gap:6px;padding:8px 20px 0}
+.steps i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--rose)}
+.view{flex:1;padding:20px;display:none;flex-direction:column;gap:16px;animation:in .45s cubic-bezier(.22,1,.36,1)}
+.view.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+h1{font:400 30px/1.1 "Bodoni Moda",serif;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:15px;margin-top:-8px}
+.list{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.opt:hover{transform:translateY(-1px)}
+.opt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--rose);background:#fff}
+.opt b{font-weight:600}.opt span{color:var(--mute);font-size:14px;grid-column:1}.opt em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;grid-row:1;grid-column:2}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{display:grid;gap:2px;place-items:center;padding:10px 0;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;color:var(--mute)}
+.day b{font-size:18px;color:var(--ink);font-weight:600}
+.day[aria-pressed=true]{background:var(--ink);color:#e9d9d4}.day[aria-pressed=true] b{color:#fff}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time{padding:12px 0;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-variant-numeric:tabular-nums;font-weight:500}
+.time[aria-pressed=true]{background:var(--rose);color:#fff;box-shadow:none}
+.time:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+input{font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sum{padding:16px;border-radius:16px;background:var(--rose-l);display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}.sum span{color:var(--ink2)}
+.cta{margin-top:auto;padding:16px 20px 24px;position:sticky;bottom:0;background:linear-gradient(rgba(246,239,233,0),var(--bg) 30%)}
+.go{width:100%;height:54px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;transition:opacity .2s,background .2s}
+.go:hover{background:var(--rose)}.go:disabled{opacity:.3;cursor:not-allowed;background:var(--ink)}
+.done{align-items:center;text-align:center;justify-content:center}
+.check{width:84px;height:84px;border-radius:999px;background:var(--rose);display:grid;place-items:center;animation:pop .6s cubic-bezier(.22,1.4,.36,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.check svg{width:40px;height:40px;stroke:#fff;stroke-width:2.5;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.note{font-size:12px;color:var(--mute);text-align:center;padding:0 20px 12px}
+.txt{width:100%;text-align:left;padding:14px 16px;border-radius:18px 18px 18px 4px;background:#fff;box-shadow:0 8px 24px -12px rgba(42,31,28,.25);font-size:14px}
+.txt small{display:block;color:var(--mute);font-size:11px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><button id="back" aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><b>Marlow</b><span style="width:36px"></span></div>
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <section class="view on" data-v="0" aria-label="Choose a service">
+    <h1>What are we doing today?</h1>
+    <div class="list" id="svc"></div>
+  </section>
+
+  <section class="view" data-v="1" aria-label="Choose a time">
+    <h1>Pick a time</h1>
+    <p class="sub" id="svcName"></p>
+    <div class="days" id="days"></div>
+    <div class="times" id="times"></div>
+  </section>
+
+  <section class="view" data-v="2" aria-label="Your details">
+    <h1>Almost done</h1>
+    <div class="sum" id="sum"></div>
+    <label>Your name<input id="nm" autocomplete="name" value="Jordan"></label>
+    <label>Mobile number<input id="ph" type="tel" autocomplete="tel" value="(555) 010-2244"></label>
+  </section>
+
+  <section class="view done" data-v="3" aria-live="polite">
+    <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>You're booked</h1>
+    <p class="sub" id="doneTxt" style="margin-top:0"></p>
+    <div class="txt"><small>Text message · day before</small>Hi <span id="tn"></span>, see you tomorrow at <span id="tt"></span> at Marlow. Reply C to change.</div>
+  </section>
+
+  <div class="cta"><button class="go" id="go" disabled>Choose a service</button></div>
+  <p class="note">Demo app for a fictional salon. Nothing is booked.</p>
+</div>
+<script>
+(function(){
+  var S=[["Cut and style","60 min",65],["Blowout","45 min",45],["Root color","90 min",95],["Gloss","30 min",40],["Balayage","3 hr",180]];
+  var st={v:0,s:null,d:null,t:null};
+  var $=function(id){return document.getElementById(id)};
+  var go=$("go"),back=$("back");
+  S.forEach(function(x,i){var b=document.createElement("button");b.className="opt";b.setAttribute("aria-pressed","false");
+    b.innerHTML="<b>"+x[0]+"</b><em>$"+x[2]+"</em><span>"+x[1]+"</span>";
+    b.onclick=function(){st.s=i;[].forEach.call($("svc").children,function(c){c.setAttribute("aria-pressed",c===b)});sync()};$("svc").appendChild(b)});
+  var now=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  for(var k=1;k<=7;k++){(function(k){var d=new Date(now);d.setDate(now.getDate()+k);var b=document.createElement("button");b.className="day";
+    b.innerHTML=DN[d.getDay()]+"<b>"+d.getDate()+"</b>";b.disabled=d.getDay()===1;b.setAttribute("aria-pressed","false");
+    b.onclick=function(){st.d=d;st.t=null;[].forEach.call($("days").children,function(c){c.setAttribute("aria-pressed",c===b)});times(k);sync()};$("days").appendChild(b)})(k)}
+  var T=["9:00 am","10:30 am","11:15 am","12:00 pm","1:30 pm","2:15 pm","3:00 pm","4:30 pm","5:15 pm"];
+  function times(seed){$("times").innerHTML="";T.forEach(function(t,i){var b=document.createElement("button");b.className="time";b.textContent=t;
+    b.disabled=((i*7+seed*3)%5)===0;b.setAttribute("aria-pressed","false");b.onclick=function(){st.t=b.textContent;[].forEach.call($("times").children,function(c){c.setAttribute("aria-pressed",c===b)});sync()};$("times").appendChild(b)})}
+  function fmt(d){return d.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}
+  function show(v){st.v=v;[].forEach.call(document.querySelectorAll(".view"),function(x){x.classList.toggle("on",+x.dataset.v===v)});
+    [].forEach.call(document.querySelectorAll(".steps i"),function(x,i){x.classList.toggle("on",i<=Math.min(v,2))});
+    back.classList.toggle("on",v>0&&v<3);
+    if(v===1)$("svcName").textContent=S[st.s][0]+" · "+S[st.s][1];
+    if(v===2)$("sum").innerHTML="<div><span>Service</span><b>"+S[st.s][0]+"</b></div><div><span>When</span><b>"+fmt(st.d)+", "+st.t+"</b></div><div><span>Price from</span><b>$"+S[st.s][2]+"</b></div>";
+    if(v===3){$("doneTxt").textContent=S[st.s][0]+" on "+fmt(st.d)+" at "+st.t+".";$("tn").textContent=$("nm").value.split(" ")[0]||"there";$("tt").textContent=st.t}
+    sync()}
+  function sync(){var v=st.v;
+    if(v===0){go.disabled=st.s===null;go.textContent=st.s===null?"Choose a service":"Next: pick a time"}
+    if(v===1){go.disabled=!(st.d&&st.t);go.textContent=st.d&&st.t?"Next: your details":"Pick a day and time"}
+    if(v===2){go.disabled=false;go.textContent="Confirm booking"}
+    if(v===3){go.disabled=false;go.textContent="Book another"}}
+  go.onclick=function(){if(st.v===3){st={v:0,s:null,d:null,t:null};[].forEach.call(document.querySelectorAll("[aria-pressed=true]"),function(c){c.setAttribute("aria-pressed","false")});$("times").innerHTML="";show(0);return}show(st.v+1)};
+  back.onclick=function(){if(st.v>0)show(st.v-1)};
+  sync();
+})();
+</script>
+</body>
+</html>

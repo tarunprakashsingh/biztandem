@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlow Hair Studio · Sample salon website by BizTandem</title>
+<meta name="description" content="A sample website for a fictional hair salon, built by BizTandem: a scroll-driven before and after, services and online booking.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:opsz,wght@9..40,400..600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sx/sample.css">
+<style>
+:root{--bg:#f6efe9;--paper:#fbf7f3;--ink:#2a1f1c;--ink2:#6b5751;--mute:#9a857d;--rose:#c46f78;--rose-d:#9d4a55;--line:rgba(42,31,28,.12);--disp:"Bodoni Moda",Didot,Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.nav{position:sticky;top:40px;z-index:50;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 clamp(20px,4vw,56px);background:rgba(246,239,233,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:26px;font-style:italic;text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:15px}.nav ul a{text-decoration:none;color:var(--ink2)}.nav ul a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:15px;text-decoration:none;transition:background .25s}
+.pill:hover{background:var(--rose-d)}
+.pill.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill.line:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.nav ul{display:none}}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(40px,6vw,88px) clamp(20px,4vw,56px) clamp(56px,8vw,112px);min-height:calc(100vh - 108px)}
+.hero .word{font-family:var(--disp);font-weight:400;font-size:clamp(96px,17vw,300px);line-height:.8;letter-spacing:-.05em;margin-left:-.04em}
+.hero .word em{font-style:italic;color:var(--rose)}
+.hero h1{font-family:var(--sans);font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.3;letter-spacing:-.01em;margin-top:clamp(24px,3vw,40px);max-width:24ch}
+.hero p{color:var(--ink2);max-width:30rem;margin:16px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:#e9ddd4}
+.arch img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transform:translateY(calc((var(--p,.5) - .5) * -12%));will-change:transform}
+.arch .tag{position:absolute;left:16px;bottom:16px;font:500 11px/1 "JetBrains Mono",monospace;background:rgba(251,247,243,.86);padding:8px 10px;border-radius:999px;color:var(--ink2)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.arch{max-width:460px}}
+
+/* scroll-driven before/after */
+.ba{height:260vh;background:var(--ink);color:var(--paper)}
+.bs{position:sticky;top:108px;height:calc(100vh - 108px);display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;gap:clamp(20px,4vw,64px);padding:0 clamp(20px,4vw,56px);overflow:hidden}
+.bs .l h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,4.6vw,76px);line-height:.98;letter-spacing:-.03em}
+.bs .l h2 em{color:#f0b7bd}
+.bs .l p{color:#cdbab3;margin-top:20px;max-width:22rem}
+.frame{position:relative;height:min(76vh,760px);aspect-ratio:4/5;border-radius:24px;overflow:hidden;--w:clamp(0,(var(--p,0) - .12) / .66,1)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .before{clip-path:inset(0 calc(var(--w) * 100%) 0 0)}
+.frame .seam{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:calc((1 - var(--w)) * 100%);box-shadow:0 0 24px rgba(255,255,255,.6);opacity:calc(1 - (var(--w) - .98) * 50)}
+.frame .lb{position:absolute;top:16px;font:500 11px/1 "JetBrains Mono",monospace;padding:8px 10px;border-radius:999px;background:rgba(42,31,28,.6);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.frame .lb.b{left:16px;opacity:calc(1 - var(--w) * 1.4)}.frame .lb.a{right:16px;opacity:calc(var(--w) * 1.4)}
+.bs .r{display:grid;gap:24px;align-content:center}
+.bs .r dl{display:grid;gap:4px;border-top:1px solid rgba(251,247,243,.16);padding-top:16px}
+.bs .r dt{font:500 11px/1.4 "JetBrains Mono",monospace;color:#cdbab3}
+.bs .r dd{font-family:var(--disp);font-size:26px}
+@media (max-width:960px){.bs{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:24px;gap:16px}.bs .r{display:none}.frame{height:auto;width:min(100%,420px);justify-self:center;max-height:62vh}.bs .l p{display:none}}
+
+section.pad{padding:clamp(80px,11vw,150px) clamp(20px,4vw,56px)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:56px}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5vw,80px);letter-spacing:-.03em;line-height:1}
+.sh h2 em{color:var(--rose)}
+.sh p{color:var(--ink2);max-width:28rem;justify-self:end}
+@media (max-width:760px){.sh{grid-template-columns:1fr}.sh p{justify-self:start}}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,96px);list-style:none}
+.svc li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:-.01em}
+.svc .dots{border-bottom:1px dotted var(--mute);transform:translateY(-6px)}
+.svc .pr{font-variant-numeric:tabular-nums;font-weight:500}
+.svc small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-8px}
+@media (max-width:760px){.svc{grid-template-columns:1fr}}
+.book{margin:0 clamp(20px,4vw,56px) clamp(56px,8vw,96px);border-radius:32px;background:var(--rose-d);color:#fff;padding:clamp(40px,7vw,96px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.book h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.03em}
+.book p{color:#f5dde0;margin-top:16px;max-width:26rem}
+.book .acts{justify-content:flex-end}
+.book .pill{background:#fff;color:var(--ink)}.book .pill:hover{background:#f6efe9}
+.book .pill.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+@media (max-width:760px){.book{grid-template-columns:1fr}.book .acts{justify-content:flex-start}}
+footer{padding:32px clamp(20px,4vw,56px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.ba{height:auto}.bs{position:relative;height:auto;padding-top:64px;padding-bottom:64px}}
+</style>
+</head>
+<body>
+<div class="sx-ribbon"><span class="sx-long"><b>Sample website</b> <span class="sx-hide">· Marlow Hair Studio is a fictional salon · images AI-generated</span></span><a href="../../#samples">Back to BizTandem</a></div>
+<header class="nav">
+  <a class="logo" href="#">Marlow</a>
+  <ul><li><a href="#ba">Transformations</a></li><li><a href="#services">Services</a></li><li><a href="#book">Book</a></li></ul>
+  <a class="pill" href="../apps/booking/">Book online</a>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="word" aria-hidden="true">Mar<em>low</em></div>
+    <h1>Color, cuts and blowouts that still look good on day five</h1>
+    <p>A small studio with four chairs. Book online in under a minute, or call and our front desk will find you a time.</p>
+    <div class="acts"><a class="pill" href="../apps/booking/">Book online</a><a class="pill line" href="#ba">See a transformation</a></div>
+  </div>
+  <figure class="arch" data-scrub><img src="../../assets/sx/salon-after.webp" alt="A client with a glossy chestnut blowout in the salon chair" width="1200" height="1500"><span class="tag">After · gloss and blowout</span></figure>
+</section>
+
+<section id="ba" class="ba" data-scrub data-rest=".6">
+  <div class="bs">
+    <div class="l"><h2>Same chair.<br><em>Ninety minutes.</em></h2><p>Keep scrolling to see the before turn into the after.</p></div>
+    <div class="frame">
+      <img class="after" src="../../assets/sx/salon-after.webp" alt="After: glossy chestnut blowout with soft layers" width="1200" height="1500" loading="lazy">
+      <img class="before" src="../../assets/sx/salon-before.webp" alt="Before: flat, frizzy hair in a low ponytail with grown-out roots" width="1200" height="1500" loading="lazy">
+      <span class="seam" aria-hidden="true"></span>
+      <span class="lb b">Before</span><span class="lb a">After</span>
+    </div>
+    <div class="r">
+      <dl><dt>Service</dt><dd>Root color and gloss</dd></dl>
+      <dl><dt>Finish</dt><dd>Round-brush blowout</dd></dl>
+      <dl><dt>Time in the chair</dt><dd>1 hr 30 min</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="pad">
+  <div class="sh"><h2>Services and <em>prices</em></h2><p>Prices are starting points. Your stylist confirms the price before starting.</p></div>
+  <ul class="svc">
+    <li><h3>Cut and style</h3><span class="dots"></span><span class="pr">$65</span><small>Wash, cut and finish · 60 min</small></li>
+    <li><h3>Blowout</h3><span class="dots"></span><span class="pr">$45</span><small>Wash and round-brush blowout · 45 min</small></li>
+    <li><h3>Root color</h3><span class="dots"></span><span class="pr">$95</span><small>Single process at the roots · 90 min</small></li>
+    <li><h3>Gloss</h3><span class="dots"></span><span class="pr">$40</span><small>Shine and tone · 30 min</small></li>
+    <li><h3>Balayage</h3><span class="dots"></span><span class="pr">$180</span><small>Hand-painted highlights · 3 hr</small></li>
+    <li><h3>Treatment</h3><span class="dots"></span><span class="pr">$35</span><small>Bond repair mask · 20 min</small></li>
+  </ul>
+</section>
+
+<section id="book" class="book">
+  <div><h2>Your chair is waiting</h2><p>Pick a service and a time online. You'll get a text reminder the day before.</p></div>
+  <div class="acts"><a class="pill" href="../apps/booking/">Book online</a><a class="pill line" href="tel:+16098343773">Call the front desk</a></div>
+</section>
+</main>
+<footer><span>Marlow Hair Studio is a fictional business. This page is a sample by BizTandem. The phone number goes to BizTandem's AI front desk demo.</span><a href="../../#samples">Back to BizTandem</a></footer>
+<script src="../../assets/layers.js?v=2" defer></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 
   var from = new URLSearchParams(location.search).get('from');
   if (from) form.dataset.from = from;
-  var interest = new URLSearchParams(location.search).get('interest');
+  var interest = new URLSearchParams(location.search).get('interest') || form.dataset.interest;
   if (interest) { var sel = form.elements.interest; for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === interest) sel.selectedIndex = i; }
 
   function say(msg, kind) { status.textContent = msg; status.className = 'form-status' + (kind ? ' ' + kind : ''); }

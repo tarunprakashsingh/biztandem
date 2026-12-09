@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ordering app demo · Ember &amp; Rye (fictional) · BizTandem</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0907;--card:#18110d;--ink:#f6ecdf;--ink2:#c9b9a5;--mute:#8d7c69;--ember:#ff6a2b;--ember2:#ffb067;--line:rgba(246,236,223,.1)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope",system-ui,sans-serif;display:flex;justify-content:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ember2);outline-offset:2px}
+.app{position:relative;width:100%;max-width:430px;min-height:100%;padding-bottom:120px}
+.top{padding:22px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+.top b{font:600 22px/1 "Fraunces",serif}.top b i{color:var(--ember);font-weight:400}
+.top span{font-size:12px;color:var(--ink2);padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+h1{font:400 30px/1.05 "Fraunces",serif;letter-spacing:-.02em;padding:14px 20px 6px}
+.tabs{display:flex;gap:8px;padding:10px 20px 16px;overflow:auto}
+.tabs button{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.items{display:grid;gap:12px;padding:0 20px}
+.it{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:10px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);align-items:center}
+.it img{width:88px;height:88px;border-radius:12px;object-fit:cover}
+.it h3{font:500 18px/1.2 "Fraunces",serif}
+.it p{color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.it .pr{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ember2)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:var(--ember);color:#1a0d05;font-size:18px;font-weight:700;line-height:1}
+.qty button.m{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.qty span{min-width:14px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.qty.zero .m,.qty.zero span{display:none}
+.bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:calc(min(100%,430px) - 32px);display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 8px 0 20px;border-radius:999px;background:var(--ember);color:#1a0d05;font-weight:700;transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:5}
+.bar.on{transform:translate(-50%,0)}
+.bar .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#1a0d05;color:var(--ember2);font-size:13px;margin-right:10px}
+.bar button{height:44px;padding:0 18px;border-radius:999px;background:#1a0d05;color:#fff;font-weight:700}
+.bump{animation:bump .35s}
+@keyframes bump{50%{transform:translate(-50%,0) scale(1.04)}}
+.sheet{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.sheet.on{display:flex}
+.panel{width:min(100%,430px);background:#120c09;border-radius:28px 28px 0 0;padding:22px 20px 24px;box-shadow:0 -1px 0 var(--line);animation:up .45s cubic-bezier(.22,1,.36,1);max-height:92%;overflow:auto}
+@keyframes up{from{transform:translateY(60%)}}
+.panel h2{font:400 26px/1.1 "Fraunces",serif;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ln span:first-child{color:var(--ink2)}
+.ln.tot{border:0;font-weight:700;font-size:17px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.pick button{padding:12px 0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-variant-numeric:tabular-nums}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lab{font-size:12px;color:var(--mute);margin-top:12px}
+.place{width:100%;height:54px;border-radius:999px;background:var(--ember);color:#1a0d05;font-weight:700;font-size:16px}
+.track{display:grid;gap:0;margin:18px 0}
+.tk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding-bottom:18px;position:relative;color:var(--mute)}
+.tk::before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tk:last-child::before{display:none}
+.tk i{width:28px;height:28px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;background:#120c09;position:relative;z-index:1;transition:all .4s}
+.tk b{display:block;color:var(--ink2);font-weight:600}
+.tk.on i{background:var(--ember);box-shadow:none}
+.tk.on b{color:var(--ink)}
+.tk.now i{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,106,43,.18)}}
+.note{font-size:12px;color:var(--mute);text-align:center;padding:24px 20px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b>Ember <i>&amp;</i> Rye</b><span>Pickup · 20 min</span></div>
+  <h1>What are you hungry for?</h1>
+  <div class="tabs" role="group" aria-label="Menu sections"><button aria-pressed="true" data-c="all">All</button><button aria-pressed="false" data-c="pizza">Pizza</button><button aria-pressed="false" data-c="small">Salads</button><button aria-pressed="false" data-c="sweet">Dessert</button></div>
+  <div class="items" id="items"></div>
+  <p class="note">Demo app for a fictional pizzeria. Nothing is ordered or charged.</p>
+</div>
+<div class="bar" id="bar"><span><span class="n" id="cnt">0</span><span id="tot">$0</span></span><button id="view">View order</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="panel" id="panel"></div></div>
+<script>
+(function(){
+  var M=[{id:"m",n:"Margherita",d:"Tomato, fior di latte, basil",p:16,c:"pizza",img:"menu-margherita"},
+         {id:"h",n:"Hot honey pepperoni",d:"Cup pepperoni, chili, local honey",p:19,c:"pizza",img:"menu-pepperoni"},
+         {id:"b",n:"Burrata salad",d:"Heirloom tomatoes, basil, sea salt",p:14,c:"small",img:"menu-burrata"},
+         {id:"t",n:"Tiramisu",d:"Espresso, mascarpone, cocoa",p:9,c:"sweet",img:"menu-tiramisu"}];
+  var q={},pick="6:15",$=function(i){return document.getElementById(i)};
+  var base="../../../assets/sx/";
+  function money(n){return "$"+n.toFixed(2).replace(".00","")}
+  function render(cat){$("items").innerHTML="";M.forEach(function(m){if(cat!=="all"&&m.c!==cat)return;var n=q[m.id]||0;var el=document.createElement("div");el.className="it";
+    el.innerHTML='<img src="'+base+m.img+'.webp" alt="" width="88" height="88"><div><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="row"><span class="pr">'+money(m.p)+'</span><span class="qty'+(n?"":" zero")+'"><button class="m" aria-label="Remove one '+m.n+'">−</button><span>'+n+'</span><button class="p" aria-label="Add '+m.n+'">+</button></span></div></div>';
+    el.querySelector(".p").onclick=function(){q[m.id]=(q[m.id]||0)+1;upd(cat,true)};
+    el.querySelector(".m").onclick=function(){q[m.id]=Math.max(0,(q[m.id]||0)-1);upd(cat)};
+    $("items").appendChild(el)})}
+  function totals(){var c=0,t=0;M.forEach(function(m){c+=q[m.id]||0;t+=(q[m.id]||0)*m.p});return{c:c,t:t}}
+  function upd(cat,bump){render(cat);var x=totals();$("cnt").textContent=x.c;$("tot").textContent=money(x.t);var b=$("bar");b.classList.toggle("on",x.c>0);if(bump){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}}
+  [].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll(".tabs button"),function(o){o.setAttribute("aria-pressed",o===b)});cur=b.dataset.c;render(cur)}});
+  var cur="all";
+  function cart(){var x=totals(),tax=x.t*.06625,h='<h2 id="sh">Your order</h2>';
+    M.forEach(function(m){if(q[m.id])h+='<div class="ln"><span>'+q[m.id]+' × '+m.n+'</span><span>'+money(q[m.id]*m.p)+'</span></div>'});
+    h+='<div class="ln"><span>Tax</span><span>$'+tax.toFixed(2)+'</span></div><div class="ln tot"><span>Total</span><span>$'+(x.t+tax).toFixed(2)+'</span></div>';
+    h+='<p class="lab">Pickup time today</p><div class="pick">'+["6:15","6:30","6:45"].map(function(t){return'<button aria-pressed="'+(t===pick)+'">'+t+' pm</button>'}).join("")+'</div>';
+    h+='<button class="place" id="place">Place order · $'+(x.t+tax).toFixed(2)+'</button>';
+    $("panel").innerHTML=h;$("sheet").classList.add("on");
+    [].forEach.call($("panel").querySelectorAll(".pick button"),function(b){b.onclick=function(){pick=b.textContent.split(" ")[0];cart()}});
+    $("place").onclick=placed;$("place").focus()}
+  function placed(){var steps=["Order received","In the oven","Boxed and ready"],sub=["We've got it","About 90 seconds at 900°","Pick up at the counter"];
+    var h='<h2 id="sh">Thanks, see you at '+pick+' pm</h2><div class="track" aria-live="polite">'+steps.map(function(s,i){return'<div class="tk" data-i="'+i+'"><i></i><div><b>'+s+'</b>'+sub[i]+'</div></div>'}).join("")+'</div><button class="place" id="again">Start a new order</button>';
+    $("panel").innerHTML=h;var k=0;function tick(){var t=$("panel").querySelectorAll(".tk");[].forEach.call(t,function(e,i){e.classList.toggle("on",i<=k);e.classList.toggle("now",i===k&&k<2)});if(k<2){k++;setTimeout(tick,1600)}}tick();
+    $("again").onclick=function(){q={};$("sheet").classList.remove("on");upd(cur)}}
+  $("view").onclick=cart;
+  $("sheet").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")$("sheet").classList.remove("on")});
+  render("all");
+})();
+</script>
+</body>
+</html>

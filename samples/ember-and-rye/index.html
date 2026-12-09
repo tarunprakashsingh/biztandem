@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Rye · Sample restaurant website by BizTandem</title>
+<meta name="description" content="A sample website for a fictional wood-fired pizzeria, built by BizTandem to show a scroll-driven restaurant site.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sx/sample.css">
+<style>
+:root{--bg:#0d0907;--ink:#f6ecdf;--ink2:#c9b9a5;--mute:#8d7c69;--ember:#ff6a2b;--ember2:#ffb067;--line:rgba(246,236,223,.12);--disp:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.nav{position:sticky;top:40px;z-index:50;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,4vw,48px);background:linear-gradient(rgba(13,9,7,.85),rgba(13,9,7,0))}
+.logo{font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.logo i{color:var(--ember);font-style:italic;font-weight:400}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink2)}.nav ul a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ember);color:#1a0d05;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s}
+.pill:hover{background:var(--ember2)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.pill.ghost:hover{box-shadow:inset 0 0 0 1px var(--ink2);background:transparent}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* hero: table plate, giant word, pizza in front */
+.hero{height:200vh;margin-top:-64px}
+.stage{position:sticky;top:40px;height:calc(100vh - 40px);overflow:hidden;isolation:isolate}
+.lyr{position:absolute;inset:0;will-change:transform}
+.lyr img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.plate{transform:scale(calc(1.05 + var(--p,0)*.08))}
+.word{position:absolute;inset:auto 0 auto 0;top:16%;z-index:1;text-align:center;font-family:var(--disp);font-weight:800;font-variation-settings:"opsz" 144;font-size:clamp(110px,24vw,420px);line-height:.8;letter-spacing:-.045em;color:var(--ember);mix-blend-mode:screen;opacity:calc(.9 - var(--p,0)*.6);transform:translateY(calc(var(--p,0) * -40%));will-change:transform}
+.pizza{z-index:2;transform:translateY(calc(var(--p,0) * -10%)) scale(calc(1 + var(--p,0)*.22)) rotate(calc(var(--p,0) * -8deg));transform-origin:72% 62%}
+.glow{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(60% 50% at 70% 65%,rgba(255,106,43,.0),rgba(13,9,7,.0) 40%,rgba(13,9,7,.75) 100%),linear-gradient(180deg,rgba(13,9,7,0) 50%,rgba(13,9,7,.9) 100%)}
+.hcopy{position:absolute;z-index:4;left:clamp(20px,5vw,72px);bottom:clamp(32px,7vh,80px);max-width:560px;transform:translateY(calc(var(--p,0) * -60px));opacity:calc(1 - var(--p,0)*1.4)}
+.hcopy p.k{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--ember2);margin-bottom:20px}
+.hcopy h1{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.03em}
+.hcopy h1 em{color:var(--ember2)}
+.hcopy .lede{margin:24px 0 32px;color:var(--ink2);max-width:28rem}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){.lyr img{object-position:70% 60%}.word{top:12%}.hero{height:170vh}}
+
+/* exploded margherita */
+.xp{height:320vh;background:var(--bg)}
+.xs{position:sticky;top:40px;height:calc(100vh - 40px);overflow:hidden;display:grid;place-items:center;padding-top:8vh}
+.xs h2{position:absolute;top:8vh;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:400;font-size:clamp(36px,4.6vw,72px);letter-spacing:-.03em;line-height:1;padding:0 20px}
+.xs h2 em{color:var(--ember2)}
+.xs .sub{position:absolute;top:calc(8vh + clamp(48px,6vw,90px));left:0;right:0;text-align:center;color:var(--mute);font-size:15px}
+.core{position:relative;width:min(46vw,520px);aspect-ratio:1180/780;transform:rotate(calc(var(--p,0) * 50deg)) scale(calc(1.15 - var(--p,0) * .35));will-change:transform}
+.core img{width:100%;height:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.ing{position:absolute;left:50%;top:50%;width:clamp(120px,15vw,220px);margin:calc(clamp(120px,15vw,220px) / -2) 0 0 calc(clamp(120px,15vw,220px) / -2);
+  --e:clamp(0,(var(--p,0) - .12) / .45,1);
+  transform:translate(calc(var(--dx) * var(--e)),calc(var(--dy) * var(--e))) scale(calc(.4 + var(--e) * .6));opacity:var(--e);will-change:transform}
+.ing img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.55));transform:rotate(calc(var(--r) * var(--e)))}
+.ing figcaption{position:absolute;white-space:nowrap;font-size:14px;color:var(--ink2);opacity:clamp(0,(var(--p,0) - .45) / .15,1)}
+.ing figcaption b{display:block;font-family:var(--disp);font-weight:500;font-size:22px;color:var(--ink);letter-spacing:-.01em}
+.i1{--dx:-32vw;--dy:-11vh;--r:-18deg}.i1 figcaption{left:100%;top:30%}
+.i2{--dx:32vw;--dy:-12vh;--r:14deg}.i2 figcaption{right:100%;top:30%;text-align:right}
+.i3{--dx:-29vw;--dy:19vh;--r:10deg}.i3 figcaption{left:100%;top:30%}
+.i4{--dx:30vw;--dy:18vh;--r:-12deg}.i4 figcaption{right:100%;top:30%;text-align:right}
+.xs .tick{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute)}
+@media (max-width:760px){
+  .core{width:78vw}
+  .ing{width:96px;margin:-48px 0 0 -48px}
+  .i1{--dx:-26vw;--dy:-25vh}.i2{--dx:26vw;--dy:-25vh}.i3{--dx:-26vw;--dy:25vh}.i4{--dx:26vw;--dy:25vh}
+  .ing figcaption{font-size:12px;left:50%!important;right:auto!important;top:100%!important;transform:translateX(-50%);text-align:center!important}
+  .ing figcaption b{font-size:16px}
+  .xs h2{top:72px;font-size:34px}.xs .sub{display:none}
+}
+
+/* menu */
+section.pad{padding:clamp(80px,12vw,160px) clamp(20px,5vw,72px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5vw,76px);letter-spacing:-.03em;line-height:1}
+.sh p{color:var(--ink2);max-width:28rem}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none}
+.menu li{background:#17100c;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.menu li:hover{transform:translateY(-6px)}
+.menu .ph{aspect-ratio:1;overflow:hidden}
+.menu .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.menu li:hover .ph img{transform:scale(1.06) rotate(-2deg)}
+.menu .t{padding:20px 20px 24px}
+.menu .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.menu h3{font-family:var(--disp);font-weight:500;font-size:22px;letter-spacing:-.01em}
+.menu .pr{font-variant-numeric:tabular-nums;color:var(--ember2);font-weight:600}
+.menu p{color:var(--mute);font-size:15px;margin-top:6px}
+@media (max-width:980px){.menu{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.menu{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;border-top:1px solid var(--line)}
+.visit h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.03em}
+.visit h2 em{color:var(--ember2)}
+.hours{list-style:none;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours span:first-child{color:var(--ink2)}
+.visit .acts{margin-top:32px}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+footer{padding:40px clamp(20px,5vw,72px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.hero,.xp{height:auto}.stage,.xs{position:relative;height:100vh}.xp{--p:.75!important}}
+</style>
+</head>
+<body>
+<div class="sx-ribbon"><span class="sx-long"><b>Sample website</b> <span class="sx-hide">· Ember &amp; Rye is a fictional pizzeria · images AI-generated</span></span><a href="../../#samples">Back to BizTandem</a></div>
+<header class="nav">
+  <a class="logo" href="#">Ember <i>&amp;</i> Rye</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#inside">What's in it</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="pill" href="../apps/order/">Order pickup</a>
+</header>
+<main>
+<section class="hero" data-scrub>
+  <div class="stage">
+    <div class="lyr plate"><img src="../../assets/sx/ember-plate.webp" alt="" width="1800" height="1012"></div>
+    <div class="word" aria-hidden="true">Ember</div>
+    <div class="lyr pizza"><img src="../../assets/sx/ember-pizza.webp" alt="A wood-fired margherita pizza on a dark oak table" width="2200" height="1238"></div>
+    <div class="glow"></div>
+    <div class="hcopy">
+      <p class="k">Wood-fired · Main Street</p>
+      <h1>Ninety seconds in a <em>900° oven</em></h1>
+      <p class="lede">Dough that rests for two days, San Marzano tomatoes and fresh mozzarella. Dine in, or order ahead and pick up hot.</p>
+      <div class="acts"><a class="pill" href="../apps/order/">Order pickup</a><a class="pill ghost" href="#menu">See the menu</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="xp" data-scrub data-rest=".8">
+  <div class="xs">
+    <h2>What's in a <em>margherita</em></h2>
+    <p class="sub">Four things, done properly</p>
+    <div class="core"><img src="../../assets/sx/ember-pizza-crop.webp" alt="Margherita pizza" width="1000" height="661" loading="lazy"></div>
+    <figure class="ing i1"><img src="../../assets/sx/ing-tomato.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b>San Marzano</b>crushed by hand</figcaption></figure>
+    <figure class="ing i2"><img src="../../assets/sx/ing-mozz.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b>Fior di latte</b>torn, never shredded</figcaption></figure>
+    <figure class="ing i3"><img src="../../assets/sx/ing-basil.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b>Basil</b>added after the oven</figcaption></figure>
+    <figure class="ing i4"><img src="../../assets/sx/ing-chili.webp" alt="" width="640" height="640" loading="lazy"><figcaption><b>Calabrian chili</b>on the side, if you like</figcaption></figure>
+    <span class="tick">Keep scrolling</span>
+  </div>
+</section>
+
+<section id="menu" class="pad">
+  <div class="sh"><h2>Tonight's menu</h2><p>Four pies, a salad and dessert. Everything is made to order.</p></div>
+  <ul class="menu">
+    <li><div class="ph"><img src="../../assets/sx/menu-margherita.webp" alt="Margherita pizza" loading="lazy" width="640" height="640"></div><div class="t"><div class="row"><h3>Margherita</h3><span class="pr">$16</span></div><p>Tomato, fior di latte, basil, olive oil</p></div></li>
+    <li><div class="ph"><img src="../../assets/sx/menu-pepperoni.webp" alt="Pepperoni pizza with hot honey" loading="lazy" width="640" height="640"></div><div class="t"><div class="row"><h3>Hot honey pepperoni</h3><span class="pr">$19</span></div><p>Cup pepperoni, chili, local honey</p></div></li>
+    <li><div class="ph"><img src="../../assets/sx/menu-burrata.webp" alt="Burrata salad" loading="lazy" width="640" height="640"></div><div class="t"><div class="row"><h3>Burrata salad</h3><span class="pr">$14</span></div><p>Heirloom tomatoes, basil, sea salt</p></div></li>
+    <li><div class="ph"><img src="../../assets/sx/menu-tiramisu.webp" alt="Tiramisu" loading="lazy" width="640" height="640"></div><div class="t"><div class="row"><h3>Tiramisu</h3><span class="pr">$9</span></div><p>Espresso, mascarpone, cocoa</p></div></li>
+  </ul>
+</section>
+
+<section id="visit" class="pad visit">
+  <div>
+    <h2>Come hungry.<br><em>Leave happy.</em></h2>
+    <div class="acts"><a class="pill" href="../apps/order/">Order pickup</a><a class="pill ghost" href="#visit">Get directions</a></div>
+  </div>
+  <ul class="hours">
+    <li><span>Tuesday to Thursday</span><span>4 pm – 9 pm</span></li>
+    <li><span>Friday and Saturday</span><span>12 pm – 10 pm</span></li>
+    <li><span>Sunday</span><span>12 pm – 8 pm</span></li>
+    <li><span>Monday</span><span>Closed</span></li>
+  </ul>
+</section>
+</main>
+<footer><span>Ember &amp; Rye is a fictional business. This page is a sample by BizTandem.</span><a href="../../#samples">Back to BizTandem</a></footer>
+<script src="../../assets/layers.js?v=2" defer></script>
+</body>
+</html>

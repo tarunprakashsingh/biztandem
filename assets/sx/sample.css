@@ -1,0 +1,14 @@
+/* Shared bits for BizTandem sample sites: reset and the "this is a sample" ribbon */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.sx-ribbon{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;height:40px;padding:0 16px;background:#0c0b0a;color:#d8d0c3;font:500 12px/1.2 "JetBrains Mono",ui-monospace,Menlo,monospace}
+.sx-ribbon b{color:#f5a524;font-weight:500}
+.sx-ribbon a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.sx-ribbon a:hover{border-color:#f5a524}
+.sx-ribbon .sx-long{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.sx-ribbon .sx-hide{display:none}}
+:focus-visible{outline:2px solid #f5a524;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

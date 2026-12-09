@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshCoat Painting · Sample home-services website by BizTandem</title>
+<meta name="description" content="A sample website for a fictional house painter, built by BizTandem: a house that goes from day to night as you scroll, a simple process and an estimate form.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sx/sample.css">
+<style>
+:root{--bg:#f2f1ea;--paper:#fbfaf6;--ink:#17222b;--ink2:#4c5a63;--mute:#7c8890;--sage:#7d9a7e;--navy:#1d3046;--amber:#f2b450;--line:rgba(23,34,43,.12);--f:"Bricolage Grotesque",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.6}
+.nav{position:fixed;top:40px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 clamp(20px,4vw,56px);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--amber);display:inline-block;transform:rotate(-8deg)}
+.pill{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:12px;background:var(--amber);color:#1a1408;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.pill:hover{background:#ffc566;transform:translateY(-1px)}
+.pill.dk{background:var(--navy);color:#fff}.pill.dk:hover{background:#27405c}
+
+.house{height:280vh;background:#0c1622}
+.hs{position:sticky;top:40px;height:calc(100vh - 40px);overflow:hidden;isolation:isolate}
+.hs .img{position:absolute;inset:0;transform:scale(calc(1.18 - var(--p,0) * .16));transform-origin:50% 62%;will-change:transform}
+.hs .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hs .night{opacity:clamp(0,(var(--p,0) - .35) / .35,1)}
+.hs .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,14,22,.5) 0%,rgba(8,14,22,0) 30%,rgba(8,14,22,0) 46%,rgba(8,14,22,.82) 88%),linear-gradient(90deg,rgba(8,14,22,.55),rgba(8,14,22,0) 60%)}
+.hs .cap{position:absolute;z-index:2;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(32px,7vh,72px);color:#fff;display:grid}
+.hs .cap > div{grid-area:1/1;transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1)}
+.hs h1,.hs h2{font-weight:700;font-size:clamp(44px,7vw,120px);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hs .cap p{max-width:30rem;margin:20px 0 28px;color:rgba(255,255,255,.86);font-size:18px}
+.hs .cap .s2,.hs .cap .s3{opacity:0;transform:translateY(24px);pointer-events:none}
+[data-step="1"] .cap .s1,[data-step="2"] .cap .s1{opacity:0;transform:translateY(-24px);pointer-events:none}
+[data-step="1"] .cap .s2{opacity:1;transform:none;pointer-events:auto}
+[data-step="2"] .cap .s3{opacity:1;transform:none;pointer-events:auto}
+.hs .meter{position:absolute;z-index:2;right:clamp(20px,5vw,72px);top:140px;display:grid;gap:8px;font:500 11px/1 "JetBrains Mono",monospace;color:rgba(255,255,255,.8);text-align:right}
+.hs .meter b{display:block;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.hs .meter b::after{content:"";display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--amber)}
+@media (max-width:760px){.hs .meter{display:none}.hs .img img{object-position:46% 70%}.house{height:230vh}}
+
+section.pad{padding:clamp(80px,11vw,150px) clamp(20px,4vw,56px)}
+.sh{max-width:46rem;margin-bottom:56px}
+.sh h2{font-weight:700;font-size:clamp(36px,4.6vw,72px);line-height:.98;letter-spacing:-.04em}
+.sh p{color:var(--ink2);margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;counter-reset:s}
+.steps li{background:var(--paper);border-radius:20px;padding:32px;box-shadow:inset 0 0 0 1px var(--line);counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);margin-bottom:40px}
+.steps h3{font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.steps p{color:var(--ink2);margin-top:12px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);background:var(--navy);color:#fff;border-radius:32px;margin:0 clamp(20px,4vw,56px) clamp(56px,8vw,96px);padding:clamp(32px,6vw,80px)}
+.est h2{font-weight:700;font-size:clamp(36px,4.6vw,68px);line-height:.98;letter-spacing:-.04em}
+.est .area{margin-top:24px;color:#b9c6d3}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:#b9c6d3}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+select option{color:#000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;padding:16px;border-radius:12px;background:rgba(242,180,80,.14);color:#ffe2b0}
+form.sent .ok{display:block}
+@media (max-width:860px){.est{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{padding:32px clamp(20px,4vw,56px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.house{height:auto}.hs{position:relative;height:100vh}}
+</style>
+</head>
+<body>
+<div class="sx-ribbon"><span class="sx-long"><b>Sample website</b> <span class="sx-hide">· FreshCoat Painting is a fictional painter · images AI-generated</span></span><a href="../../#samples">Back to BizTandem</a></div>
+<header class="nav"><a class="logo" href="#"><i></i>FreshCoat</a><a class="pill" href="#estimate">Free estimate</a></header>
+<main>
+<section class="house" data-scrub data-steps="3" data-rest=".3">
+  <div class="hs">
+    <div class="img"><img src="../../assets/sx/house-day.webp" srcset="../../assets/sx/house-day-m.webp 1000w, ../../assets/sx/house-day.webp 1800w" sizes="100vw" alt="A freshly painted sage green Craftsman house with white trim in afternoon sun" width="1800" height="1012" fetchpriority="high"><img class="night" src="../../assets/sx/house-night.webp" srcset="../../assets/sx/house-night-m.webp 1000w, ../../assets/sx/house-night.webp 1800w" sizes="100vw" alt="The same house at dusk with every window lit" width="1800" height="1012"></div>
+    <div class="shade"></div>
+    <div class="meter" aria-hidden="true">Day to night<b></b></div>
+    <div class="cap">
+      <div class="s1"><h1>Exterior painting, done in a week</h1><p>Prep, prime and two coats on siding, trim and doors. We clean up every evening.</p><a class="pill" href="#estimate">Get a free estimate</a></div>
+      <div class="s2"><h2>Color that holds up in every light</h2><p>We test swatches on your siding in the morning and the evening before you choose.</p></div>
+      <div class="s3"><h2>The house people slow down for</h2><p>Siding, trim, porch and door, finished the way you pictured it.</p><a class="pill" href="#estimate">Get a free estimate</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="sh"><h2>Three steps, no surprises</h2><p>A clear price before we start, and a crew that shows up when we said.</p></div>
+  <ol class="steps">
+    <li><h3>Walk-through and quote</h3><p>We look at the house with you, measure and send a fixed written quote within two days.</p></li>
+    <li><h3>Prep and color</h3><p>Scraping, sanding, caulking and priming. Swatches go up on your siding before you choose.</p></li>
+    <li><h3>Paint and final walk</h3><p>Two coats, then a final walk-through together. We don't leave until you're happy with it.</p></li>
+  </ol>
+</section>
+
+<section id="estimate" class="est">
+  <div><h2>Get a free estimate</h2><p class="area">Serving homes within about 25 miles. Tell us a little about the house and we'll call to set up a walk-through.</p></div>
+  <form id="f" novalidate>
+    <div class="two"><label>Name<input name="n" autocomplete="name" required></label><label>Phone<input name="p" type="tel" autocomplete="tel" required></label></div>
+    <label>What needs painting<select name="w"><option>Whole exterior</option><option>Trim and doors</option><option>Porch or deck</option><option>Interior rooms</option></select></label>
+    <label>Anything else<textarea name="m" rows="3"></textarea></label>
+    <button class="pill" type="submit">Request my estimate</button>
+    <p class="ok" role="status">This is a sample site, so nothing was sent. On a real site this would go straight to your inbox and phone.</p>
+  </form>
+</section>
+</main>
+<footer><span>FreshCoat Painting is a fictional business. This page is a sample by BizTandem.</span><a href="../../#samples">Back to BizTandem</a></footer>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();this.classList.add('sent');});</script>
+<script src="../../assets/layers.js?v=2" defer></script>
+</body>
+</html>
