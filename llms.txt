@@ -1,0 +1,33 @@
+# BizTandem
+
+> BizTandem makes 15-second Reels and Meta video ads for local businesses from their own photos and phone clips, and builds the simple websites those ads point to. Also offers an AI phone receptionist, review requests and Google Business Profile help, and small apps and automations. Run by Tarun Singh in New Jersey; works with businesses across the US.
+
+- Email: tarun@biztandemstudio.com
+- Phone (answered by our AI receptionist): +1 609-834-3773
+- Starting offer: a $150 ad pilot
+
+## Services
+
+- [AI phone receptionist: call the live demo](https://biztandemstudio.com/services/ai-receptionist/): Call (609) 834-3773 and ask for the demo. Our AI receptionist answers as the front desk of a sample salon: it books appointments, looks up bookings and switches between 10 languages mid-call.
+- [Simple apps and automations for small businesses](https://biztandemstudio.com/services/apps-automations/): Booking, ordering or internal web apps with a clear scope, quoted up front. Python, Excel and SQL scripts that clean up exports and build weekly reports.
+- [Product, food and real estate listing videos](https://biztandemstudio.com/services/product-food-listing-videos/): Menu and dish reels, product spots and real estate walk-throughs made from your photos and clips, ready for Instagram, Facebook and Meta ads.
+- [Review requests and Google Business Profile help](https://biztandemstudio.com/services/reviews-google-profile/): Review requests to your real customers, replies to reviews and Google Business Profile posts. Never fake reviews.
+- [UGC-style video ads, AI presenters always labeled](https://biztandemstudio.com/services/ugc-videos/): Creator-style demos and reviews that feel native to the feed. AI presenters are always labeled, never passed off as real customers.
+- [Video ads and Reels for Facebook and Instagram](https://biztandemstudio.com/services/video-ads/): 15 to 20 second Meta ads made from your photos and clips, built around one hook, one offer and one call to action. Start with a $150 ad pilot.
+- [Simple, mobile-friendly websites for local businesses](https://biztandemstudio.com/services/websites/): A one-page site or up to five pages, mobile-friendly and easy to update, plus landing pages for your ads. We sketch your homepage first, free.
+
+## Industries
+
+- [Reels and AI front desk for auto shops](https://biztandemstudio.com/auto/): An AI receptionist that answers every call, review requests to real customers, and before-and-after reels for detailing, tint and body work.
+- [Reviews and AI front desk for dental offices](https://biztandemstudio.com/dental-medical/): Review requests to real patients, a Google profile kept up to date, short explainer reels and an AI receptionist that answers calls and takes details.
+- [Reels and websites for gyms and studios](https://biztandemstudio.com/gyms-fitness/): Short reels from your class clips, free-trial and challenge ads, and a simple website with your schedule and a sign-up form.
+- [Before-and-after ads for contractors](https://biztandemstudio.com/home-services/): Short, natural-feeling vertical ads built from your real before-and-after photos and real reviews, for painters, roofers, landscapers, cleaners and remodelers.
+- [Videos and websites for professional services](https://biztandemstudio.com/professional-services/): Short explainer videos, a clear website and Google profile, an AI receptionist for intake calls, and scripts that build your weekly reports.
+- [Listing reels for real estate agents](https://biztandemstudio.com/real-estate/): Send us your listing photos and details. We send back a 15 to 20 second vertical walk-through, captioned and ready for Instagram, Facebook and Meta ads.
+- [Food reels for restaurants, cafés and bakeries](https://biztandemstudio.com/restaurants/): Send us your menu and a few photos or clips. We make a vertical reel for a dish, a special or an event, ready for Instagram and Meta ads.
+- [Product videos and ads for shops](https://biztandemstudio.com/retail/): Product demos, creator-style videos with labeled AI presenters, launch and sale ads, and simple landing pages for boutiques, shops and online brands.
+- [Reels and AI front desk for salons and spas](https://biztandemstudio.com/salons-spas/): Transformation reels from your before-and-after photos, midweek promo ads, and an AI receptionist that answers and books while you're with a client.
+
+## Optional
+
+- [Sample websites and demo apps](https://biztandemstudio.com/#work): fictional businesses built to show our work, not real clients
