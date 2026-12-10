@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private preview | BizTandem</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#121009;--raised:#1d1a14;--line:rgba(243,238,228,.1);--text:#f3eee4;--text-2:#c9c0b1;--muted:#958b7c;--amber:#f5a524}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font:400 15px/1.5 Archivo,system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;padding:20px 24px}
+  header img{height:28px;display:block}
+  .tag{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .tag i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:block}
+  main{flex:1;width:100%;max-width:960px;padding:8px 24px 32px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
+  .screen{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16;width:100%}
+  video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  .shade{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;
+    background:rgba(10,9,6,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--text-2);font-size:14px}
+  .shade.on{display:flex}
+  h1{font-weight:600;font-stretch:90%;font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:8px 0 12px}
+  .for{color:var(--muted);font-size:13px}
+  p{color:var(--text-2);max-width:44ch}
+  .meta{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:500}
+  .msg{grid-column:1/-1;text-align:center;padding:96px 0;color:var(--text-2)}
+  .msg h1{margin-bottom:8px}
+  footer{font-size:12px;color:var(--muted);padding:24px;text-align:center}
+  a{color:var(--amber)}
+  @media (max-width:760px){main{grid-template-columns:1fr;gap:24px}.screen{max-width:420px;margin:0 auto}}
+  @media print{body{display:none}}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header>
+  <a href="/"><img src="/assets/logo-dark.png" alt="BizTandem"></a>
+  <span class="tag"><i></i>Private preview</span>
+</header>
+<main id="main">
+  <div class="msg" id="loading"><p>Loading your preview…</p></div>
+</main>
+<footer>Shared privately by BizTandem. Questions? <a href="mailto:tarun@biztandemstudio.com">tarun@biztandemstudio.com</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+(() => {
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://biztandem-receptionist-production.up.railway.app';
+  const main = document.getElementById('main');
+  const token = new URLSearchParams(location.search).get('t') || '';
+  const base = API + '/preview/' + encodeURIComponent(token);
+  const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const message = (title, text) => { main.innerHTML = `<div class="msg"><h1>${title}</h1><p style="margin:0 auto">${text}</p></div>`; };
+
+  // Keep the link itself out of the address bar history once loaded.
+  if (token) history.replaceState(null, '', location.pathname);
+
+  fetch(base + '/meta').then(async (r) => {
+    if (r.status === 410) return message('This link has expired', 'Reply to Tarun’s email and he’ll send you a fresh one.');
+    if (!r.ok) return message('Preview not found', 'Check the link in your email, or reply to Tarun for a new one.');
+    const meta = await r.json();
+    const until = new Date(meta.expires).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    main.innerHTML = `
+      <div class="screen">
+        <video id="v" playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture
+               disableremoteplayback crossorigin="anonymous" preload="metadata"></video>
+        <div class="shade" id="shade">Paused while this window isn’t in view.<br>Tap play to keep watching.</div>
+      </div>
+      <div>
+        <div class="for">Prepared for ${esc(meta.client)}</div>
+        <h1>${esc(meta.title)}</h1>
+        <p>This is a watermarked preview so you can see the idea before deciding. Once it’s approved and the invoice is paid, you get the full-quality version without the watermark.</p>
+        <div class="meta">
+          <span>Link works until <b>${until}</b></span>
+          <span>Not licensed for use, posting or advertising until paid.</span>
+        </div>
+      </div>`;
+    const v = document.getElementById('v');
+    const shade = document.getElementById('shade');
+    const src = base + '/index.m3u8';
+    if (window.Hls && Hls.isSupported()) {
+      const hls = new Hls({ xhrSetup: (x) => { x.withCredentials = false; } });
+      hls.loadSource(src);
+      hls.attachMedia(v);
+      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) message('This preview can’t play right now', 'Try again in a minute, or reply to Tarun’s email.'); });
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      v.src = src;
+    } else {
+      message('Your browser can’t play this preview', 'Try Chrome or Safari, or open the link on your phone.');
+    }
+    // Pause and cover the video when the page loses focus (deters some screen-capture tools).
+    const hide = () => { v.pause(); shade.classList.add('on'); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
+    v.addEventListener('play', () => shade.classList.remove('on'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'PrintScreen' || ((e.metaKey || e.ctrlKey) && /^[sp]$/i.test(e.key))) { e.preventDefault(); hide(); }
+    });
+    v.addEventListener('dragstart', (e) => e.preventDefault());
+  }).catch(() => message('Couldn’t load the preview', 'Check your connection and refresh the page.'));
+})();
+</script>
+</body>
+</html>
