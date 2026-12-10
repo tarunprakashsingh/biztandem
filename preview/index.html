@@ -31,6 +31,18 @@
   p{color:var(--text-2);max-width:44ch}
   .meta{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:13px;color:var(--muted)}
   .meta b{color:var(--text);font-weight:500}
+  .vers{display:grid;gap:8px;margin-top:24px}
+  .vers button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;
+    border:1px solid var(--line);background:transparent;transition:background .2s,border-color .2s}
+  .vers button:hover{background:var(--raised)}
+  .vers button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .vers button[aria-selected="true"]{background:var(--raised);border-color:rgba(245,165,36,.5)}
+  .vn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;
+    background:rgba(243,238,228,.06);color:var(--text-2)}
+  .vers button[aria-selected="true"] .vn{background:var(--amber);color:#15120e}
+  .vt{display:grid;gap:2px}
+  .vt b{font-weight:500;color:var(--text)}
+  .vt small{font-size:12px;color:var(--muted)}
   .msg{grid-column:1/-1;text-align:center;padding:96px 0;color:var(--text-2)}
   .msg h1{margin-bottom:8px}
   footer{font-size:12px;color:var(--muted);padding:24px;text-align:center}
@@ -67,6 +79,17 @@
     if (!r.ok) return message('Preview not found', 'Check the link in your email, or reply to Tarun for a new one.');
     const meta = await r.json();
     const until = new Date(meta.expires).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const versions = (meta.versions && meta.versions.length) ? meta.versions : [{ key: '', label: 'Preview' }];
+    const day = (iso) => iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    const list = versions.length > 1 ? `
+        <div class="vers" role="tablist" aria-label="Versions">
+          ${versions.slice().reverse().map((x) => {
+            const n = versions.indexOf(x) + 1;
+            return `<button type="button" role="tab" data-key="${esc(x.key)}">
+              <span class="vn">${n}</span>
+              <span class="vt"><b>${esc(x.label)}</b><small>${esc(x.note || '')}${x.note && x.created ? ' · ' : ''}${day(x.created)}</small></span>
+            </button>`; }).join('')}
+        </div>` : '';
     main.innerHTML = `
       <div class="screen">
         <video id="v" playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture
@@ -76,7 +99,8 @@
       <div>
         <div class="for">Prepared for ${esc(meta.client)}</div>
         <h1>${esc(meta.title)}</h1>
-        <p>This is a watermarked preview so you can see the idea before deciding. Once it’s approved and the invoice is paid, you get the full-quality version without the watermark.</p>
+        <p>${versions.length > 1 ? `There are ${versions.length} versions here, newest first. Watch each one and reply to Tarun’s email with the one you like.` : 'This is a watermarked preview so you can see the idea before deciding.'} Once it’s approved and the invoice is paid, you get the full-quality version without the watermark.</p>
+        ${list}
         <div class="meta">
           <span>Link works until <b>${until}</b></span>
           <span>Not licensed for use, posting or advertising until paid.</span>
@@ -84,17 +108,25 @@
       </div>`;
     const v = document.getElementById('v');
     const shade = document.getElementById('shade');
-    const src = base + '/index.m3u8';
-    if (window.Hls && Hls.isSupported()) {
-      const hls = new Hls({ xhrSetup: (x) => { x.withCredentials = false; } });
-      hls.loadSource(src);
-      hls.attachMedia(v);
-      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) message('This preview can’t play right now', 'Try again in a minute, or reply to Tarun’s email.'); });
-    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
-      v.src = src;
-    } else {
-      message('Your browser can’t play this preview', 'Try Chrome or Safari, or open the link on your phone.');
-    }
+    let hls = null;
+    const load = (key) => {
+      const src = base + (key ? '/v/' + key : '') + '/index.m3u8';
+      document.querySelectorAll('.vers button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.key === key)));
+      shade.classList.remove('on');
+      if (window.Hls && Hls.isSupported()) {
+        if (hls) hls.destroy();
+        hls = new Hls({ xhrSetup: (x) => { x.withCredentials = false; } });
+        hls.loadSource(src);
+        hls.attachMedia(v);
+        hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) message('This preview can’t play right now', 'Try again in a minute, or reply to Tarun’s email.'); });
+      } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        v.src = src;
+      } else {
+        message('Your browser can’t play this preview', 'Try Chrome or Safari, or open the link on your phone.');
+      }
+    };
+    document.querySelectorAll('.vers button').forEach((b) => b.addEventListener('click', () => { load(b.dataset.key); v.play().catch(() => {}); }));
+    load(versions[versions.length - 1].key);
     // Pause and cover the video when the page loses focus (deters some screen-capture tools).
     const hide = () => { v.pause(); shade.classList.add('on'); };
     document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
