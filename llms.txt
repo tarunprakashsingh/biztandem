@@ -8,13 +8,14 @@
 
 ## Services
 
-- [AI phone receptionist: call the live demo](https://biztandemstudio.com/services/ai-receptionist/): Call (609) 834-3773 and ask for the demo. Our AI receptionist answers as the front desk of a sample salon: it books appointments, looks up bookings and switches between 10 languages mid-call.
+- [AI phone receptionist: call the live demo](https://biztandemstudio.com/services/ai-receptionist/): Call (609) 834-3773 and ask for the demo. Our AI receptionist answers as the front desk of a sample salon: it books appointments, looks up bookings and switches between 10 languages mid-call. For a business: $299 setup plus $149/month with 300 call minutes.
+- [AI office setup](https://biztandemstudio.com/services/ai-office-setup/): We set up Claude for Small Business with a business's QuickBooks and PayPal so invoice reminders, payroll prep and the month-end close are drafted for the owner to approve. $299 setup plus optional $99/month help; the client needs their own paid Claude plan.
 - [Simple apps and automations for small businesses](https://biztandemstudio.com/services/apps-automations/): Booking, ordering or internal web apps with a clear scope, quoted up front. Python, Excel and SQL scripts that clean up exports and build weekly reports.
 - [Product, food and real estate listing videos](https://biztandemstudio.com/services/product-food-listing-videos/): Menu and dish reels, product spots and real estate walk-throughs made from your photos and clips, ready for Instagram, Facebook and Meta ads.
 - [Review requests and Google Business Profile help](https://biztandemstudio.com/services/reviews-google-profile/): Review requests to your real customers, replies to reviews and Google Business Profile posts. Never fake reviews.
 - [UGC-style video ads, AI presenters always labeled](https://biztandemstudio.com/services/ugc-videos/): Creator-style demos and reviews that feel native to the feed. AI presenters are always labeled, never passed off as real customers.
 - [Video ads and Reels for Facebook and Instagram](https://biztandemstudio.com/services/video-ads/): 15 to 20 second Meta ads made from your photos and clips, built around one hook, one offer and one call to action. Start with a $150 ad pilot.
-- [Simple, mobile-friendly websites for local businesses](https://biztandemstudio.com/services/websites/): A one-page site or up to five pages, mobile-friendly and easy to update, plus landing pages for your ads. We sketch your homepage first, free.
+- [Simple, mobile-friendly websites for local businesses](https://biztandemstudio.com/services/websites/): A one-page site or up to five pages, mobile-friendly and easy to update, plus landing pages for your ads. We sketch your homepage first, free. One-page site $450, up to five pages $850, optional hosting and edits $25/month; payments, booking and other custom builds are quoted.
 
 ## Industries
 
