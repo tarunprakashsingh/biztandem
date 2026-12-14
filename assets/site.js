@@ -9,6 +9,19 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function tryPlay(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
 
+  /* ---- WhatsApp: set the number (country code + digits, e.g. '17325550142') to show every [data-wa] link.
+     Empty keeps them all hidden. A page can preview one with <html data-whatsapp="…">. ---- */
+  var WHATSAPP = '';
+  var wa = String(root.dataset.whatsapp || WHATSAPP).replace(/\D/g, '');
+  if (wa) {
+    $$('[data-wa]').forEach(function (el) {
+      el.hidden = false;
+      $$('a', el).concat(el.tagName === 'A' ? [el] : []).forEach(function (a) {
+        a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi BizTandem, I found you on your website. ');
+      });
+    });
+  }
+
   /* ---- theme: system / light / dark, saved in localStorage (applied before paint by the inline head script) ---- */
   var KEY = 'bt-theme';
   function applyTheme(t) {
