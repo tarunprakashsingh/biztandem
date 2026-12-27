@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Unsubscribe | BizTandem</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#202124}
+  .card{background:#fff;max-width:440px;width:calc(100% - 40px);padding:32px;border-radius:12px;border:1px solid #e3e6ee;text-align:center}
+  img{width:140px;height:auto;margin:0 auto 20px;display:block}
+  h1{font-size:20px;font-weight:600;margin:0 0 8px;color:#16224a}
+  p{font-size:15px;line-height:1.5;color:#555;margin:0 0 20px}
+  button{background:#1a56db;color:#fff;border:0;border-radius:6px;padding:12px 26px;font-size:15px;font-weight:bold;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  button:focus-visible{outline:2px solid #16224a;outline-offset:2px}
+  .note{font-size:13px;color:#888;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="/assets/logo.png" alt="BizTandem">
+  <h1 id="h">Unsubscribe from BizTandem emails</h1>
+  <p id="p">Click below and we won't email you again.</p>
+  <button id="b" type="button">Unsubscribe</button>
+  <p class="note" id="n">Questions? Write to hello@biztandemstudio.com</p>
+</main>
+<script>
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbyMMncaxj54h9F4UvjVEPZ3NbA6hLBCN0cz4_InlzXU5MYLNuzUYMjHFlDr3c0GO_9r/exec';
+  var id=(new URLSearchParams(location.search).get('id')||'none').replace(/[^A-Za-z0-9-]/g,'').slice(0,40);
+  var b=document.getElementById('b'),h=document.getElementById('h'),p=document.getElementById('p');
+  b.addEventListener('click',function(){
+    b.disabled=true;b.textContent='Unsubscribing…';
+    fetch(ENDPOINT,{method:'POST',body:JSON.stringify({
+      name:'Unsubscribe request',business:'Unsubscribe '+id,email:'unsubscribe@biztandemstudio.com',
+      phone:'n/a',interest:'Unsubscribe',message:'Unsubscribe request for outreach id '+id,from:'unsubscribe',page:location.href
+    })}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok)throw 0;
+      h.textContent="You're unsubscribed";p.textContent="We won't email you again. Sorry for the bother.";b.hidden=true;
+    }).catch(function(){
+      b.disabled=false;b.textContent='Try again';
+      p.textContent='That didn’t go through. Try again, or reply "unsubscribe" to our email.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
