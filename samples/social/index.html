@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample month of Instagram posts and stories · Ember &amp; Rye · BizTandem</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe7;--ink:#1d1814;--ink2:#5b5148;--mute:#8a7f74;--line:rgba(29,24,20,.1);--card:#fff;--ember:#e8571c;--ember2:#ffb067;--night:#120d0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:13px;color:var(--ink2)}
+.top img{height:26px}
+h1{font-weight:600;font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:760px}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic}
+.lead{font-size:17px;color:var(--ink2);max-width:640px;margin:0 0 12px}
+.note{display:inline-block;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:48px;background:#fff8}
+h2{font-size:22px;font-weight:600;margin:56px 0 6px}
+.sub{color:var(--ink2);margin:0 0 24px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+/* feed post */
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--night);color:var(--ember2);display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #fff;box-shadow:0 0 0 2px var(--ember)}
+.ph b{font-size:13px}.ph span{font-size:11px;color:var(--mute);display:block;line-height:1.2}
+.img{position:relative;aspect-ratio:1/1;background:#222 center/cover no-repeat;overflow:hidden}
+.acts{display:flex;gap:14px;padding:10px 12px 4px}
+.acts svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7}
+.acts .sv{margin-left:auto}
+.cap{padding:2px 12px 14px;font-size:13.5px;line-height:1.5}
+.cap b{font-weight:600}.cap .tags{color:#2b5ea8}
+.why{border-top:1px solid var(--line);padding:12px;font-size:12.5px;color:var(--ink2);background:#faf7f2;margin-top:auto}
+.why b{color:var(--ink);font-weight:600}
+.type{font-size:11px;letter-spacing:.02em;color:var(--ember);font-weight:600;margin:0 0 4px}
+/* overlays */
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;background:linear-gradient(transparent 40%,rgba(10,6,4,.78))}
+.ov .k{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ember2)}
+.ov .t{font-size:30px;line-height:1.02;font-weight:700;font-stretch:88%;margin:4px 0 6px}
+.ov .s{font-size:13px;opacity:.9}
+.tagpill{position:absolute;top:16px;left:16px;background:var(--ember);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px}
+.rev{position:absolute;inset:0;background:var(--night);color:#f6ecdf;display:flex;flex-direction:column;justify-content:center;padding:30px}
+.rev .st{color:var(--ember2);font-size:20px;letter-spacing:3px}
+.rev q{font-family:"Instrument Serif",serif;font-size:27px;line-height:1.18;margin:12px 0 16px;quotes:"\201C" "\201D"}
+.rev .who{font-size:12.5px;color:#c9b9a5}
+.rev .g{position:absolute;right:22px;bottom:20px;font-size:11px;color:#8d7c69}
+.car{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff}
+.car div{background:#ddd center/cover}
+.car .lbl{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px}
+.dots{display:flex;justify-content:center;gap:4px;padding-top:8px}.dots i{width:6px;height:6px;border-radius:50%;background:#cfc8bf}.dots i:first-child{background:#2b5ea8}
+.hrs{position:absolute;inset:0;background:var(--ember);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:30px}
+.hrs .t{font-size:34px;font-weight:700;line-height:1;font-stretch:85%;margin-bottom:16px}
+.hrs table{border-collapse:collapse;font-size:14px;width:100%}.hrs td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.3)}.hrs td+td{text-align:right;font-weight:600}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.story{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:9/16;background:#222 center/cover;color:#fff;border:1px solid var(--line)}
+.story .bar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px}.story .bar i{flex:1;height:2px;background:rgba(255,255,255,.45);border-radius:2px}.story .bar i:first-child{background:#fff}
+.story .sh{position:absolute;top:20px;left:12px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+.story .sh .av{width:24px;height:24px;font-size:9px}
+.story .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.15) 45%,transparent 60%,rgba(0,0,0,.6))}
+.stk{position:absolute;left:50%;transform:translateX(-50%);width:78%;background:#fff;color:var(--ink);border-radius:14px;padding:12px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.stk .q{font-size:13px;font-weight:700;margin-bottom:8px}
+.poll{display:flex;flex-direction:column;gap:6px}.poll span{border:1px solid #e3ddd5;border-radius:8px;padding:7px;font-size:13px;font-weight:600}
+.cd .n{font-size:24px;font-weight:700;letter-spacing:1px;color:var(--ember)}.cd small{display:block;font-size:10px;color:var(--mute)}
+.link{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#2b5ea8;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px}
+.stxt{position:absolute;left:14px;right:14px;font-weight:700;font-stretch:88%;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.slbl{font-size:12.5px;color:var(--ink2);margin-top:8px}.slbl b{color:var(--ink)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.cal .d{min-height:74px;border-radius:8px;background:#faf7f2;padding:6px;font-size:11px;color:var(--mute)}
+.cal .h{min-height:auto;background:none;font-weight:600;color:var(--ink2);text-align:center}
+.cal .e{display:block;margin-top:4px;padding:3px 5px;border-radius:5px;font-size:10.5px;line-height:1.25;color:var(--ink)}
+.e.p{background:#ffe3d3}.e.s{background:#e3ecfa}.e.r{background:#1d1814;color:#fff}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--ink2)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600}
+@media (max-width:700px){.cal{grid-template-columns:repeat(2,1fr)}.cal .h{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="../../"><img src="../../assets/logo.png" alt="BizTandem"></a><a href="../../services/social-media/">Social media plans</a></div>
+
+<h1>What a month of posts and stories <em>actually looks like</em></h1>
+<p class="lead">This is a sample month for Ember &amp; Rye, a made-up pizzeria. We plan it, design it from your own photos, write the captions, post it, and answer comments within rules you set.</p>
+<span class="note">Sample brand and made-up details. For clients we only use your real photos, real prices and real reviews.</span>
+
+<h2>Feed posts</h2>
+<p class="sub">Each post is a real photo of your food, shop or work, often with a short line of text on top, plus a caption written in your voice. Every post has a job: bring people in, remind regulars, or build trust.</p>
+<div class="grid">
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img" style="background-image:url(../../assets/sx/menu-margherita.webp)"><span class="tagpill">Dish of the week</span></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> 72 hours of dough, San Marzano tomatoes, fresh mozzarella and basil from the garden out back. The Margherita is the one we judge ourselves by. 🍕 Come try it this week. <span class="tags">#trentoneats #pizzanight</span></p>
+ <div class="why"><p class="type">Dish spotlight</p><b>Why:</b> shows off the thing you're best at, so people who scroll past know what to order.</div>
+</article>
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img" style="background-image:url(../../assets/sx/ember-pizza.webp)"><div class="ov"><span class="k">EVERY TUESDAY</span><span class="t">Two pies + a salad, one price</span><span class="s">Dine in or pick up · 4 to 9 pm</span></div></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> Tuesdays just got easier. Two wood-fired pies and a big salad for the table. Tag who you're bringing. 👇</p>
+ <div class="why"><p class="type">Offer or event</p><b>Why:</b> gives people a reason to come on a slow day. The text on the photo is readable even when scrolling fast.</div>
+</article>
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img"><div class="rev"><span class="st">★★★★★</span><q>The crust is the best I've had outside Naples. Staff remembered our order the second time.</q><span class="who">Sample Google review · Maria T.</span><span class="g">Google review</span></div></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> Thank you, Maria. Reviews like this keep the oven lit. 🙏 Leave us one on Google, link in bio.</p>
+ <div class="why"><p class="type">Customer review</p><b>Why:</b> new customers trust other customers more than ads. Real reviews only, with permission.</div>
+</article>
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img"><div class="car"><div style="background-image:url(../../assets/sx/ing-tomato.webp)"></div><div style="background-image:url(../../assets/sx/ing-mozz.webp)"></div><div style="background-image:url(../../assets/sx/ing-basil.webp)"></div><div style="background-image:url(../../assets/sx/ing-chili.webp)"></div><span class="lbl">Swipe: what goes on every pie →</span></div></div>
+ <div class="dots"><i></i><i></i><i></i><i></i></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> Four ingredients, no shortcuts. Swipe to meet the tomatoes, the mozzarella, the basil and the Calabrian chili. Which one would you double?</p>
+ <div class="why"><p class="type">Carousel (swipe post)</p><b>Why:</b> people swipe through, which keeps them on your post longer and helps more people see it.</div>
+</article>
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img"><div class="hrs"><span class="t">Holiday hours</span><table><tr><td>Wed, Dec 24</td><td>11 am to 4 pm</td></tr><tr><td>Thu, Dec 25</td><td>Closed</td></tr><tr><td>Wed, Dec 31</td><td>Open till 1 am</td></tr><tr><td>Thu, Jan 1</td><td>Closed</td></tr></table></div></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> Save this one so you don't drive over on Christmas. 🎄 New Year's Eve we're open late with slices to go.</p>
+ <div class="why"><p class="type">Update or notice</p><b>Why:</b> the practical stuff people actually look for: hours, closures, new menu items.</div>
+</article>
+
+<article class="post">
+ <div class="ph"><div class="av">E&amp;R</div><div><b>emberandrye</b><span>Sample pizzeria</span></div></div>
+ <div class="img" style="background-image:url(../../assets/sx/menu-tiramisu.webp)"><div class="ov"><span class="k">MADE IN-HOUSE</span><span class="t">Save room.</span><span class="s">Tiramisu, every day until it's gone</span></div></div>
+ <div class="acts"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/></svg><svg class="sv" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+ <p class="cap"><b>emberandrye</b> Ladyfingers soaked in espresso from the shop next door, mascarpone, a heavy hand of cocoa. Order it first, it sells out by 8.</p>
+ <div class="why"><p class="type">Upsell</p><b>Why:</b> gets people adding a dessert or a side, which adds up over a month.</div>
+</article>
+</div>
+
+<h2>Stories</h2>
+<p class="sub">Stories are quick, full-screen and disappear after 24 hours. We use them 3 times a week to start conversations with polls and questions, count down to events, and send people straight to order or book.</p>
+<div class="stories">
+ <div><div class="story" style="background-image:url(../../assets/sx/menu-pepperoni.webp)"><div class="shade"></div><div class="bar"><i></i><i></i><i></i></div><div class="sh"><span class="av">E&amp;R</span>emberandrye</div><div class="stk poll" style="top:52%"><div class="q">Friday night pie?</div><div class="poll"><span>Margherita</span><span>Spicy pepperoni</span></div></div></div><p class="slbl"><b>Poll.</b> One tap to answer, and it tells you what to put on special.</p></div>
+ <div><div class="story" style="background-image:url(../../assets/sx/ember-plate.webp)"><div class="shade"></div><div class="bar"><i></i><i></i></div><div class="sh"><span class="av">E&amp;R</span>emberandrye</div><div class="stxt" style="top:30%;font-size:28px">Pizza-making class for kids</div><div class="stk cd" style="top:58%"><div class="q">Saturday, 11 am</div><div class="n">02 : 14 : 36</div><small>days · hours · minutes</small></div></div><p class="slbl"><b>Countdown.</b> Followers can tap for a reminder when the event starts.</p></div>
+ <div><div class="story" style="background-image:url(../../assets/sx/menu-burrata.webp)"><div class="shade"></div><div class="bar"><i></i><i></i><i></i><i></i></div><div class="sh"><span class="av">E&amp;R</span>emberandrye</div><div class="stxt" style="top:26%;font-size:30px">Today only:<br>burrata pie</div><div style="position:absolute;left:0;right:0;bottom:22%;text-align:center"><span class="link">🔗 Order for pickup</span></div></div><p class="slbl"><b>Link sticker.</b> Sends viewers straight to your online ordering or booking page.</p></div>
+ <div><div class="story" style="background-image:url(../../assets/sx/ember-pizza-crop.webp)"><div class="shade"></div><div class="bar"><i></i><i></i></div><div class="sh"><span class="av">E&amp;R</span>emberandrye</div><div class="stk" style="top:44%"><div class="q">Ask us anything 🍕</div><div style="background:#f2eee8;border-radius:8px;padding:9px;font-size:12px;color:#8a7f74">Do you have gluten-free crust?</div></div></div><p class="slbl"><b>Question box.</b> We answer the common ones the same day and save the answers as a "FAQ" highlight.</p></div>
+</div>
+
+<h2>The month at a glance (Growth plan)</h2>
+<p class="sub">You approve the whole week's posts in one go, usually in under 15 minutes. Nothing goes out without your OK.</p>
+<div class="cal">
+ <div class="d h">Mon</div><div class="d h">Tue</div><div class="d h">Wed</div><div class="d h">Thu</div><div class="d h">Fri</div><div class="d h">Sat</div><div class="d h">Sun</div>
+ <div class="d">1<span class="e p">Dish spotlight</span></div><div class="d">2<span class="e s">Story: poll</span></div><div class="d">3<span class="e p">Tuesday offer</span></div><div class="d">4</div><div class="d">5<span class="e r">Reel</span><span class="e s">Story: link</span></div><div class="d">6<span class="e p">Review post</span></div><div class="d">7</div>
+ <div class="d">8<span class="e s">Story: question</span></div><div class="d">9<span class="e p">Carousel</span></div><div class="d">10</div><div class="d">11<span class="e s">Story: poll</span></div><div class="d">12<span class="e p">Upsell</span></div><div class="d">13<span class="e s">Story: countdown</span></div><div class="d">14</div>
+ <div class="d">15<span class="e p">Notice</span></div><div class="d">16<span class="e s">Story: link</span></div><div class="d">17<span class="e p">Dish spotlight</span></div><div class="d">18</div><div class="d">19<span class="e r">Reel</span></div><div class="d">20<span class="e p">Behind the scenes</span><span class="e s">Story: poll</span></div><div class="d">21</div>
+ <div class="d">22<span class="e s">Story: question</span></div><div class="d">23<span class="e p">Review post</span></div><div class="d">24</div><div class="d">25<span class="e s">Story: link</span></div><div class="d">26<span class="e p">Weekend offer</span></div><div class="d">27<span class="e s">Story: countdown</span></div><div class="d">28<span class="e p">Monthly recap</span></div>
+</div>
+<div class="legend"><span><i style="background:#ffe3d3"></i>Feed post</span><span><i style="background:#e3ecfa"></i>Story</span><span><i style="background:#1d1814"></i>Reel (from a Reel plan)</span><span>Plus: comments and messages answered daily, and a short report at the end of the month</span></div>
+
+<div class="foot"><span>Want this for your business? Plans, prices and how it works:</span><a class="btn" href="../../services/social-media/">See social media plans</a></div>
+</div>
+</body>
+</html>
